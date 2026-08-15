@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Find your perfect life partner with ShubhVivah Marriage Bureau - Trusted matchmaking service with thousands of verified profiles." />
-  <title>ShubhVivah Marriage Bureau | Find Your Perfect Match</title>
+  <meta name="description" content="శుభవివాహ మ్యారేజ్ బ్యూరో - మీ జీవిత భాగస్వామిని కనుగొనండి" />
+  <title>శుభవివాహ | మీ జీవిత భాగస్వామిని కనుగొనండి</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -17,19 +17,33 @@
     <div class="nav-container">
       <a href="#home" class="nav-logo">
         <span class="logo-icon">💍</span>
-        <span class="logo-text">ShubhVivah</span>
+        <span class="logo-text" data-i18n="brand.name">శుభవివాహ</span>
       </a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#profiles" class="nav-link">Profiles</a></li>
-        <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
-        <li><a href="#success" class="nav-link">Success Stories</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="#home"        class="nav-link active" data-i18n="nav.home">హోమ్</a></li>
+        <li><a href="#about"       class="nav-link" data-i18n="nav.about">మా గురించి</a></li>
+        <li><a href="#profiles"    class="nav-link" data-i18n="nav.profiles">ప్రొఫైల్స్</a></li>
+        <li><a href="#radar"       class="nav-link" data-i18n="nav.radar">📍 GPS రాడార్</a></li>
+        <li><a href="#how-it-works"class="nav-link" data-i18n="nav.how">ఎలా పని చేస్తుంది</a></li>
+        <li><a href="#success"     class="nav-link" data-i18n="nav.success">విజయ గాథలు</a></li>
+        <li><a href="#contact"     class="nav-link" data-i18n="nav.contact">సంప్రదించండి</a></li>
       </ul>
       <div class="nav-actions">
-        <button class="btn-login" onclick="openModal('loginModal')">Login</button>
-        <button class="btn-register" onclick="openModal('registerModal')">Register Free</button>
+        <!-- Language Switcher -->
+        <div class="lang-switcher" id="langSwitcher">
+          <button class="lang-btn" id="langBtn" onclick="toggleLangMenu()">
+            <span id="langFlag">🇮🇳</span>
+            <span id="langLabel">తెలుగు</span>
+            <span class="lang-arrow">▾</span>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <button class="lang-option" onclick="changeLang('te')"><span>🇮🇳</span> తెలుగు</button>
+            <button class="lang-option" onclick="changeLang('en')"><span>🇬🇧</span> English</button>
+            <button class="lang-option" onclick="changeLang('hi')"><span>🇮🇳</span> हिंदी</button>
+          </div>
+        </div>
+        <button class="btn-login"    onclick="openModal('loginModal')"    data-i18n="nav.login">లాగిన్</button>
+        <button class="btn-register" onclick="openModal('registerModal')" data-i18n="nav.register">ఉచిత నమోదు</button>
         <button class="hamburger" id="hamburger" onclick="toggleMenu()">
           <span></span><span></span><span></span>
         </button>
@@ -37,80 +51,92 @@
     </div>
   </nav>
 
-  <!-- ===== HERO SECTION with Scrolling Background ===== -->
+  <!-- ===== HERO ===== -->
   <section class="hero" id="home">
     <div class="hero-slides">
-      <div class="slide active" style="background-image: url('img1.png')"></div>
-      <div class="slide" style="background-image: url('img2.png')"></div>
-      <div class="slide" style="background-image: url('img3.png')"></div>
-      <div class="slide" style="background-image: url('img4.png')"></div>
+      <div class="slide active" style="background-image:url('img1.png')"></div>
+      <div class="slide"        style="background-image:url('img2.png')"></div>
+      <div class="slide"        style="background-image:url('img3.png')"></div>
+      <div class="slide"        style="background-image:url('img4.png')"></div>
     </div>
     <div class="hero-overlay"></div>
+    <div class="hero-sparkle"></div>
     <div class="hero-content">
-      <div class="hero-badge">✨ Trusted by 50,000+ Happy Families</div>
+      <div class="hero-badge" data-i18n="hero.badge">✨ 50,000+ సంతోషకరమైన కుటుంబాల విశ్వాసం</div>
       <h1 class="hero-title">
-        Start Your<br />
-        <span class="gold-text">Forever Journey</span><br />
-        Find Your Soulmate
+        <span data-i18n="hero.t1">మీ జీవన</span><br />
+        <span class="rose-text" data-i18n="hero.t2">ప్రయాణాన్ని</span><br />
+        <span data-i18n="hero.t3">ప్రారంభించండి</span>
       </h1>
-      <p class="hero-subtitle">India's most trusted marriage bureau connecting hearts across communities, castes, and cities with dignity and care.</p>
+      <p class="hero-subtitle" data-i18n="hero.subtitle">భారతదేశంలో అత్యంత విశ్వసనీయ వివాహ సేవ — కులం, మతం, నగరాలకు అతీతంగా హృదయాలను కలుపుతుంది.</p>
+
       <div class="hero-search">
         <div class="search-group">
-          <label>I am a</label>
+          <label data-i18n="hero.iam">నేను</label>
           <select id="gender">
-            <option>Bride</option>
-            <option>Groom</option>
+            <option data-i18n="hero.bride">వధువు</option>
+            <option data-i18n="hero.groom">వరుడు</option>
           </select>
         </div>
         <div class="search-group">
-          <label>Age Range</label>
+          <label data-i18n="hero.ageRange">వయసు పరిధి</label>
           <select id="ageRange">
-            <option>18-25</option>
-            <option>26-30</option>
-            <option>31-35</option>
-            <option>36-40</option>
-            <option>41+</option>
+            <option>18–25</option><option>26–30</option>
+            <option>31–35</option><option>36–40</option><option>41+</option>
           </select>
         </div>
         <div class="search-group">
-          <label>Religion</label>
+          <label data-i18n="hero.religionLabel">మతం</label>
           <select id="religion">
-            <option>All Religions</option>
-            <option>Hindu</option>
-            <option>Muslim</option>
-            <option>Christian</option>
-            <option>Sikh</option>
-            <option>Jain</option>
-            <option>Buddhist</option>
+            <option data-i18n="hero.allRel">అన్ని మతాలు</option>
+            <option data-i18n="hero.hindu">హిందూ</option>
+            <option data-i18n="hero.muslim">ముస్లిం</option>
+            <option data-i18n="hero.christian">క్రిస్టియన్</option>
+            <option data-i18n="hero.sikh">సిక్కు</option>
+            <option data-i18n="hero.jain">జైన్</option>
+            <option data-i18n="hero.buddhist">బౌద్ధ</option>
           </select>
         </div>
-        <button class="btn-search" onclick="searchProfiles()">🔍 Find Matches</button>
+        <button class="btn-search" onclick="searchProfiles()" data-i18n="hero.searchBtn">🔍 సరిపడే వారిని వెతకండి</button>
       </div>
+
       <div class="hero-stats">
-        <div class="stat-item"><span class="stat-number" data-target="50000">0</span><span>+</span><p>Members</p></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="50000">0</span><span>+</span>
+          <p data-i18n="hero.statMembers">సభ్యులు</p>
+        </div>
         <div class="stat-divider"></div>
-        <div class="stat-item"><span class="stat-number" data-target="12000">0</span><span>+</span><p>Marriages</p></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="12000">0</span><span>+</span>
+          <p data-i18n="hero.statMarriages">వివాహాలు</p>
+        </div>
         <div class="stat-divider"></div>
-        <div class="stat-item"><span class="stat-number" data-target="98">0</span><span>%</span><p>Satisfaction</p></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="98">0</span><span>%</span>
+          <p data-i18n="hero.statSatisfaction">సంతృప్తి</p>
+        </div>
         <div class="stat-divider"></div>
-        <div class="stat-item"><span class="stat-number" data-target="25">0</span><span>+</span><p>Years Trust</p></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="25">0</span><span>+</span>
+          <p data-i18n="hero.statYears">సంవత్సరాల విశ్వాసం</p>
+        </div>
       </div>
     </div>
     <div class="slide-indicators">
       <button class="indicator active" onclick="goToSlide(0)"></button>
-      <button class="indicator" onclick="goToSlide(1)"></button>
-      <button class="indicator" onclick="goToSlide(2)"></button>
-      <button class="indicator" onclick="goToSlide(3)"></button>
+      <button class="indicator"        onclick="goToSlide(1)"></button>
+      <button class="indicator"        onclick="goToSlide(2)"></button>
+      <button class="indicator"        onclick="goToSlide(3)"></button>
     </div>
   </section>
 
-  <!-- ===== ABOUT SECTION ===== -->
+  <!-- ===== ABOUT ===== -->
   <section class="about" id="about">
     <div class="container">
       <div class="section-header">
-        <span class="section-badge">Who We Are</span>
-        <h2 class="section-title">About <span class="gold-text">ShubhVivah</span></h2>
-        <p class="section-subtitle">Dedicated to creating beautiful, lasting bonds for over 25 years</p>
+        <span class="section-badge" data-i18n="about.badge">మేము ఎవరు</span>
+        <h2 class="section-title"><span data-i18n="about.title1">శుభవివాహ</span> <span class="rose-text" data-i18n="about.title2">గురించి</span></h2>
+        <p class="section-subtitle" data-i18n="about.subtitle">25 సంవత్సరాలకు పైగా అందమైన, శాశ్వతమైన బంధాలను సృష్టించడంలో అంకితమై ఉన్నాం</p>
       </div>
       <div class="about-grid">
         <div class="about-image-wrap">
@@ -118,106 +144,175 @@
           <div class="about-badge-card">
             <span class="badge-icon">🏆</span>
             <div>
-              <strong>Award Winning</strong>
-              <p>Best Marriage Bureau 2024</p>
+              <strong data-i18n="about.awardTitle">అవార్డు గెలుచుకున్న</strong>
+              <p data-i18n="about.awardSub">ఉత్తమ మ్యారేజ్ బ్యూరో 2024</p>
             </div>
           </div>
         </div>
         <div class="about-content">
-          <h3>We Believe in <span class="gold-text">Perfect Matches</span></h3>
-          <p>ShubhVivah Marriage Bureau has been uniting families and hearts across India for over 25 years. We understand that marriage is the most sacred bond in life, and we treat every profile with utmost care, respect, and privacy.</p>
-          <p>Our dedicated team of experienced matchmakers personally verifies each profile and works tirelessly to find the most compatible partners based on your preferences, values, and family background.</p>
+          <h3><span data-i18n="about.heading1">మేము పరిపూర్ణ</span> <span class="rose-text" data-i18n="about.heading2">జంటలను నమ్ముతాం</span></h3>
+          <p data-i18n="about.p1">శుభవివాహ మ్యారేజ్ బ్యూరో 25 సంవత్సరాలకు పైగా భారతదేశ వ్యాప్తంగా కుటుంబాలను మరియు హృదయాలను ఏకం చేస్తోంది. వివాహం జీవితంలో అత్యంత పవిత్రమైన బంధమని మేము అర్థం చేసుకుంటాం.</p>
+          <p data-i18n="about.p2">మా అనుభవజ్ఞులైన మ్యాచ్‌మేకర్‌ల బృందం ప్రతి ప్రొఫైల్‌ను వ్యక్తిగతంగా ధృవీకరిస్తుంది మరియు మీ ప్రాధాన్యతలు, విలువలు ఆధారంగా పరిపూర్ణ భాగస్వామిని కనుగొనడానికి కృషి చేస్తుంది.</p>
           <div class="about-features">
-            <div class="about-feat"><span>✅</span> 100% Verified Profiles</div>
-            <div class="about-feat"><span>🔒</span> Complete Privacy</div>
-            <div class="about-feat"><span>👨‍👩‍👧</span> Family Involvement</div>
-            <div class="about-feat"><span>🌐</span> Pan India Network</div>
-            <div class="about-feat"><span>💯</span> No Fake Profiles</div>
-            <div class="about-feat"><span>📞</span> 24/7 Support</div>
+            <div class="about-feat"><span>✅</span> <span data-i18n="about.f1">100% ధృవీకరించిన ప్రొఫైల్స్</span></div>
+            <div class="about-feat"><span>🔒</span> <span data-i18n="about.f2">పూర్తి గోప్యత</span></div>
+            <div class="about-feat"><span>👨‍👩‍👧</span> <span data-i18n="about.f3">కుటుంబ భాగస్వామ్యం</span></div>
+            <div class="about-feat"><span>🌐</span> <span data-i18n="about.f4">పాన్ ఇండియా నెట్‌వర్క్</span></div>
+            <div class="about-feat"><span>💯</span> <span data-i18n="about.f5">నకిలీ ప్రొఫైల్స్ లేవు</span></div>
+            <div class="about-feat"><span>📞</span> <span data-i18n="about.f6">24/7 సహాయం</span></div>
           </div>
-          <button class="btn-primary" onclick="openModal('registerModal')">Join Now — It's Free!</button>
+          <button class="btn-primary" onclick="openModal('registerModal')" data-i18n="about.btn">ఇప్పుడే చేరండి — ఉచితం!</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== FEATURES SECTION ===== -->
+  <!-- ===== FEATURES ===== -->
   <section class="features" id="features">
     <div class="container">
       <div class="section-header">
-        <span class="section-badge">Why Choose Us</span>
-        <h2 class="section-title">Our <span class="gold-text">Premium Features</span></h2>
-        <p class="section-subtitle">Everything you need to find your perfect life partner</p>
+        <span class="section-badge" data-i18n="feat.badge">మాకు ఎందుకు ఎంచుకోవాలి</span>
+        <h2 class="section-title"><span data-i18n="feat.title1">మా</span> <span class="rose-text" data-i18n="feat.title2">ప్రీమియం సేవలు</span></h2>
+        <p class="section-subtitle" data-i18n="feat.subtitle">మీ పరిపూర్ణ జీవిత భాగస్వామిని కనుగొనడానికి అవసరమైనదంతా</p>
       </div>
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-icon">🔍</div>
-          <h3>Advanced Search</h3>
-          <p>Filter profiles by age, religion, caste, profession, education, location and much more to find your exact match.</p>
+          <h3 data-i18n="feat.c1t">అధునాతన శోధన</h3>
+          <p data-i18n="feat.c1d">వయసు, మతం, కులం, వృత్తి, విద్య, స్థానం వంటి వాటి ద్వారా ప్రొఫైల్స్ వడపోయండి.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">✅</div>
-          <h3>Verified Profiles</h3>
-          <p>Every profile is manually verified with Aadhar, PAN, and degree certificates. Zero fake profiles guaranteed.</p>
+          <h3 data-i18n="feat.c2t">ధృవీకరించిన ప్రొఫైల్స్</h3>
+          <p data-i18n="feat.c2d">ప్రతి ప్రొఫైల్ ఆధార్, పాన్ మరియు డిగ్రీ సర్టిఫికెట్లతో ధృవీకరించబడింది. నకిలీ ప్రొఫైల్స్ జీరో.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">🔒</div>
-          <h3>100% Privacy</h3>
-          <p>Your personal contact details are hidden until you mutually connect. Complete data security and privacy assured.</p>
+          <h3 data-i18n="feat.c3t">100% గోప్యత</h3>
+          <p data-i18n="feat.c3d">మీరు పరస్పరం కనెక్ట్ అయ్యే వరకు మీ వ్యక్తిగత సమాచారం దాచబడుతుంది.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">🤝</div>
-          <h3>Personal Matchmaker</h3>
-          <p>Dedicated relationship expert assists you personally throughout your journey to find the perfect match.</p>
+          <h3 data-i18n="feat.c4t">వ్యక్తిగత మ్యాచ్‌మేకర్</h3>
+          <p data-i18n="feat.c4d">అంకితమైన నిపుణుడు మీ ప్రయాణం అంతటా వ్యక్తిగతంగా సహాయం చేస్తారు.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">📱</div>
-          <h3>Easy Communication</h3>
-          <p>Send interest, chat securely, and connect with families through our safe in-app messaging system.</p>
+          <h3 data-i18n="feat.c5t">సులభమైన కమ్యూనికేషన్</h3>
+          <p data-i18n="feat.c5d">ఆసక్తి పంపండి, సురక్షితంగా చాట్ చేయండి మరియు కుటుంబాలతో కనెక్ట్ అవ్వండి.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">💰</div>
-          <h3>Affordable Plans</h3>
-          <p>Multiple subscription plans including a completely free basic plan. Premium features at very affordable prices.</p>
+          <h3 data-i18n="feat.c6t">సరసమైన ప్లాన్లు</h3>
+          <p data-i18n="feat.c6d">పూర్తిగా ఉచిత బేసిక్ ప్లాన్‌తో సహా వివిధ సబ్‌స్క్రిప్షన్ ప్లాన్లు.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">🌟</div>
-          <h3>Smart AI Matching</h3>
-          <p>Our intelligent algorithm suggests the most compatible profiles based on your preferences and horoscope.</p>
+          <h3 data-i18n="feat.c7t">స్మార్ట్ AI మ్యాచింగ్</h3>
+          <p data-i18n="feat.c7d">మా తెలివైన అల్గారిథమ్ జాతకం ఆధారంగా అత్యంత అనుకూలమైన ప్రొఫైల్స్ సూచిస్తుంది.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">🏠</div>
-          <h3>Home Visits</h3>
-          <p>Our counselors can visit your home for consultation and to assist you in the profile selection process.</p>
+          <h3 data-i18n="feat.c8t">గృహ సందర్శనలు</h3>
+          <p data-i18n="feat.c8d">మా సలహాదారులు ప్రొఫైల్ ఎంపిక ప్రక్రియలో సహాయం చేయడానికి మీ ఇంటిని సందర్శించవచ్చు.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== PROFILES SECTION ===== -->
+  <!-- ===== PROFILES ===== -->
   <section class="profiles-section" id="profiles">
     <div class="container">
       <div class="section-header">
-        <span class="section-badge">Browse Profiles</span>
-        <h2 class="section-title">Featured <span class="gold-text">Profiles</span></h2>
-        <p class="section-subtitle">Find your compatible match from thousands of verified profiles</p>
+        <span class="section-badge" data-i18n="prof.badge">ప్రొఫైల్స్ చూడండి</span>
+        <h2 class="section-title"><span data-i18n="prof.title1">ఎంపిక చేయబడిన</span> <span class="rose-text" data-i18n="prof.title2">ప్రొఫైల్స్</span></h2>
+        <p class="section-subtitle" data-i18n="prof.subtitle">వేలాది ధృవీకరించిన ప్రొఫైల్స్ నుండి మీకు అనుకూలమైన జంటని కనుగొనండి</p>
       </div>
-
-      <!-- Filter Bar -->
       <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterProfiles('all', this)">All Profiles</button>
-        <button class="filter-btn" onclick="filterProfiles('bride', this)">Brides</button>
-        <button class="filter-btn" onclick="filterProfiles('groom', this)">Grooms</button>
-        <button class="filter-btn" onclick="filterProfiles('hindu', this)">Hindu</button>
-        <button class="filter-btn" onclick="filterProfiles('muslim', this)">Muslim</button>
-        <button class="filter-btn" onclick="filterProfiles('christian', this)">Christian</button>
+        <button class="filter-btn active" onclick="filterProfiles('all',this)"       data-i18n="prof.fAll">అన్ని ప్రొఫైల్స్</button>
+        <button class="filter-btn"        onclick="filterProfiles('bride',this)"     data-i18n="prof.fBride">వధువులు</button>
+        <button class="filter-btn"        onclick="filterProfiles('groom',this)"     data-i18n="prof.fGroom">వరులు</button>
+        <button class="filter-btn"        onclick="filterProfiles('hindu',this)"     data-i18n="prof.fHindu">హిందూ</button>
+        <button class="filter-btn"        onclick="filterProfiles('muslim',this)"    data-i18n="prof.fMuslim">ముస్లిం</button>
+        <button class="filter-btn"        onclick="filterProfiles('christian',this)" data-i18n="prof.fChristian">క్రిస్టియన్</button>
+      </div>
+      <div class="profiles-grid" id="profilesGrid"></div>
+      <div class="load-more-wrap">
+        <button class="btn-load-more" onclick="loadMoreProfiles()" data-i18n="prof.loadMore">అన్ని ప్రొఫైల్స్ చూడండి →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GPS RADAR ===== -->
+  <section class="radar-section" id="radar">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="radar.badge">📍 GPS సమీప శోధన</span>
+        <h2 class="section-title"><span data-i18n="radar.title1">లైవ్ GPS</span> <span class="rose-text" data-i18n="radar.title2">రాడార్ మ్యాచింగ్</span></h2>
+        <p class="section-subtitle" data-i18n="radar.subtitle">మీ ఊరు, జిల్లా మరియు పిన్ కోడ్ ఆధారంగా మీ దగ్గర్లో ఉన్న సరైన జంటలను రాడార్‌లో చూడండి</p>
       </div>
 
-      <div class="profiles-grid" id="profilesGrid">
-        <!-- Profiles injected by JS -->
+      <div class="radar-controls">
+        <div class="radar-ctrl-box">
+          <label data-i18n="radar.userGenderLabel">నేను శోధిస్తున్నది:</label>
+          <div class="toggle-group">
+            <button class="radar-toggle-btn active" id="radarTargetGrooms" onclick="setRadarTarget('grooms')">🤵 వరులు (Grooms)</button>
+            <button class="radar-toggle-btn" id="radarTargetBrides" onclick="setRadarTarget('brides')">👰 వధువులు (Brides)</button>
+          </div>
+        </div>
+
+        <div class="radar-ctrl-box">
+          <label data-i18n="radar.rangeLabel">రాడార్ పరిధి (Distance):</label>
+          <div class="dist-group">
+            <button class="radar-dist-btn" onclick="setRadarDist(5)">5 KM</button>
+            <button class="radar-dist-btn active" onclick="setRadarDist(10)">10 KM</button>
+            <button class="radar-dist-btn" onclick="setRadarDist(50)">50 KM</button>
+            <button class="radar-dist-btn" onclick="setRadarDist(100)">100 KM</button>
+          </div>
+        </div>
+
+        <div class="radar-ctrl-box location-box">
+          <button class="btn-primary gps-locate-btn" onclick="locateUserGPS()">
+            <span>📡 GPS పరికరాన్ని స్కాన్ చేయి</span>
+          </button>
+          <div class="user-loc-text">
+            <span id="currentLocDisplay">📍 హైదరాబాద్ (500034, తెలంగాణ)</span>
+          </div>
+        </div>
       </div>
-      <div class="load-more-wrap">
-        <button class="btn-load-more" onclick="loadMoreProfiles()">View All Profiles →</button>
+
+      <div class="radar-grid-wrapper">
+        <div class="radar-canvas-container">
+          <div class="radar-screen">
+            <div class="radar-ring ring-100"><span>100%</span></div>
+            <div class="radar-ring ring-75"><span>75%</span></div>
+            <div class="radar-ring ring-50"><span>50%</span></div>
+            <div class="radar-ring ring-25"><span>25%</span></div>
+            <div class="radar-axis-v"></div>
+            <div class="radar-axis-h"></div>
+            <div class="radar-sweep"></div>
+            <div class="user-center-point" title="మీ ప్రస్తుత స్థానం">
+              <span class="user-pulse"></span>
+              <span class="center-icon">📍</span>
+            </div>
+            <div class="radar-blips-layer" id="radarBlipsLayer"></div>
+          </div>
+          <div class="radar-status-bar">
+            <span>📡 STATUS: <strong id="radarScanStatus">SCANNING...</strong></span>
+            <span>🎯 RANGE: <strong id="radarRangeText">10 KM</strong></span>
+            <span>👥 MATCHES: <strong id="radarMatchCount">0</strong></span>
+          </div>
+        </div>
+
+        <div class="radar-matches-panel">
+          <div class="panel-header">
+            <h3><span data-i18n="radar.matchesHeader">దగ్గర్లో ఉన్న జంటలు</span> (<span id="radarMatchesBadge">0</span>)</h3>
+            <span class="live-pill">● LIVE</span>
+          </div>
+          <div class="radar-matches-list" id="radarMatchesList">
+            <!-- Dynamic items rendered via JS -->
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -226,37 +321,37 @@
   <section class="how-it-works" id="how-it-works">
     <div class="container">
       <div class="section-header">
-        <span class="section-badge">Simple Steps</span>
-        <h2 class="section-title">How It <span class="gold-text">Works</span></h2>
-        <p class="section-subtitle">Finding your soulmate is just 4 easy steps away</p>
+        <span class="section-badge" data-i18n="how.badge">సరళమైన అడుగులు</span>
+        <h2 class="section-title"><span data-i18n="how.title1">ఎలా</span> <span class="rose-text" data-i18n="how.title2">పని చేస్తుంది</span></h2>
+        <p class="section-subtitle" data-i18n="how.subtitle">మీ ప్రియమైన జంటను కనుగొనడం కేవలం 4 సులభమైన అడుగులు మాత్రమే</p>
       </div>
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-number">01</div>
           <div class="step-icon">📝</div>
-          <h3>Create Profile</h3>
-          <p>Register for free and create your detailed profile with photos, education, profession and family details.</p>
+          <h3 data-i18n="how.s1t">ప్రొఫైల్ సృష్టించండి</h3>
+          <p data-i18n="how.s1d">ఉచితంగా నమోదు చేయండి మరియు ఫోటోలు, విద్య, వృత్తి మరియు కుటుంబ వివరాలతో ప్రొఫైల్ సృష్టించండి.</p>
           <div class="step-connector"></div>
         </div>
         <div class="step-card">
           <div class="step-number">02</div>
           <div class="step-icon">🔍</div>
-          <h3>Search & Browse</h3>
-          <p>Use advanced filters to search thousands of verified profiles and find your most compatible matches.</p>
+          <h3 data-i18n="how.s2t">శోధన & బ్రౌజ్</h3>
+          <p data-i18n="how.s2d">అధునాతన ఫిల్టర్లు ఉపయోగించి వేలాది ధృవీకరించిన ప్రొఫైల్స్ నుండి మీ జంటని కనుగొనండి.</p>
           <div class="step-connector"></div>
         </div>
         <div class="step-card">
           <div class="step-number">03</div>
           <div class="step-icon">💌</div>
-          <h3>Send Interest</h3>
-          <p>Send interest to profiles you like. Chat securely and get to know each other better before meeting.</p>
+          <h3 data-i18n="how.s3t">ఆసక్తి పంపండి</h3>
+          <p data-i18n="how.s3d">నచ్చిన ప్రొఫైల్స్‌కి ఆసక్తి పంపండి. సురక్షితంగా చాట్ చేయండి మరియు కలవడానికి ముందు తెలుసుకోండి.</p>
           <div class="step-connector"></div>
         </div>
         <div class="step-card">
           <div class="step-number">04</div>
           <div class="step-icon">💍</div>
-          <h3>Get Married!</h3>
-          <p>Meet the families, fix the date and celebrate the most beautiful day of your life! Congratulations!</p>
+          <h3 data-i18n="how.s4t">వివాహం చేసుకోండి!</h3>
+          <p data-i18n="how.s4d">కుటుంబాలను కలవండి, తేదీ నిర్ణయించండి మరియు మీ జీవితంలో అత్యంత అందమైన రోజును వేడుక చేయండి!</p>
         </div>
       </div>
     </div>
@@ -266,50 +361,41 @@
   <section class="success-stories" id="success">
     <div class="container">
       <div class="section-header">
-        <span class="section-badge">Real Stories</span>
-        <h2 class="section-title">Success <span class="gold-text">Stories</span></h2>
-        <p class="section-subtitle">Thousands of happy couples who found love through ShubhVivah</p>
+        <span class="section-badge" data-i18n="succ.badge">నిజమైన కథలు</span>
+        <h2 class="section-title"><span data-i18n="succ.title1">విజయ</span> <span class="rose-text" data-i18n="succ.title2">గాథలు</span></h2>
+        <p class="section-subtitle" data-i18n="succ.subtitle">శుభవివాహ ద్వారా ప్రేమను కనుగొన్న వేలాది సంతోషకరమైన జంటలు</p>
       </div>
       <div class="stories-grid">
         <div class="story-card">
-          <div class="story-image">
-            <img src="img1.png" alt="Priya & Raj" />
-            <div class="story-overlay">
-              <span>💍 Married 2024</span>
-            </div>
+          <div class="story-image"><img src="img1.png" alt="couple" />
+            <div class="story-overlay"><span data-i18n="succ.s1date">💍 2024లో వివాహం</span></div>
           </div>
           <div class="story-content">
-            <h4>Priya & Rajesh</h4>
-            <p class="story-location">📍 Hyderabad → Vijayawada</p>
-            <p class="story-text">"We found each other through ShubhVivah and it was the best decision of our lives. The team was so helpful and supportive throughout the process!"</p>
+            <h4 data-i18n="succ.s1names">ప్రియా & రాజేష్</h4>
+            <p class="story-location" data-i18n="succ.s1loc">📍 హైదరాబాద్ → విజయవాడ</p>
+            <p class="story-text" data-i18n="succ.s1text">"శుభవివాహ ద్వారా మేము ఒకరినొకరు కనుగొన్నాం. ఇది మా జీవితాల్లో అత్యుత్తమ నిర్ణయం. బృందం చాలా సహాయకరంగా ఉంది!"</p>
             <div class="story-stars">⭐⭐⭐⭐⭐</div>
           </div>
         </div>
         <div class="story-card featured">
-          <div class="story-image">
-            <img src="img3.png" alt="Anitha & Kumar" />
-            <div class="story-overlay">
-              <span>💍 Married 2023</span>
-            </div>
+          <div class="story-image"><img src="img3.png" alt="couple" />
+            <div class="story-overlay"><span data-i18n="succ.s2date">💍 2023లో వివాహం</span></div>
           </div>
           <div class="story-content">
-            <h4>Anitha & Kumar</h4>
-            <p class="story-location">📍 Chennai → Bangalore</p>
-            <p class="story-text">"Within 3 months of registering, we found our perfect match. ShubhVivah's personal matchmaker was incredible and guided us at every step!"</p>
+            <h4 data-i18n="succ.s2names">అనిత & కుమార్</h4>
+            <p class="story-location" data-i18n="succ.s2loc">📍 చెన్నై → బెంగళూరు</p>
+            <p class="story-text" data-i18n="succ.s2text">"నమోదు చేసిన 3 నెలల్లో మేము పరిపూర్ణ జంటని కనుగొన్నాం. వ్యక్తిగత మ్యాచ్‌మేకర్ అద్భుతమైనవారు!"</p>
             <div class="story-stars">⭐⭐⭐⭐⭐</div>
           </div>
         </div>
         <div class="story-card">
-          <div class="story-image">
-            <img src="img4.png" alt="Fatima & Ali" />
-            <div class="story-overlay">
-              <span>💍 Married 2024</span>
-            </div>
+          <div class="story-image"><img src="img4.png" alt="couple" />
+            <div class="story-overlay"><span data-i18n="succ.s3date">💍 2024లో వివాహం</span></div>
           </div>
           <div class="story-content">
-            <h4>Fatima & Ali</h4>
-            <p class="story-location">📍 Mumbai → Pune</p>
-            <p class="story-text">"Amazing experience! Completely safe and trustworthy. Our families are so happy. Thank you ShubhVivah for bringing us together!"</p>
+            <h4 data-i18n="succ.s3names">ఫాతిమా & అలీ</h4>
+            <p class="story-location" data-i18n="succ.s3loc">📍 ముంబై → పూణే</p>
+            <p class="story-text" data-i18n="succ.s3text">"అద్భుతమైన అనుభవం! పూర్తిగా సురక్షితమైనది. మా కుటుంబాలు చాలా సంతోషంగా ఉన్నాయి. ధన్యవాదాలు!"</p>
             <div class="story-stars">⭐⭐⭐⭐⭐</div>
           </div>
         </div>
@@ -317,144 +403,136 @@
     </div>
   </section>
 
-  <!-- ===== PLANS SECTION ===== -->
+  <!-- ===== PLANS ===== -->
   <section class="plans-section" id="plans">
     <div class="container">
       <div class="section-header">
-        <span class="section-badge">Pricing</span>
-        <h2 class="section-title">Choose Your <span class="gold-text">Plan</span></h2>
-        <p class="section-subtitle">Affordable plans for every family's needs</p>
+        <span class="section-badge" data-i18n="plan.badge">ధరలు</span>
+        <h2 class="section-title"><span data-i18n="plan.title1">మీ ప్లాన్</span> <span class="rose-text" data-i18n="plan.title2">ఎంచుకోండి</span></h2>
+        <p class="section-subtitle" data-i18n="plan.subtitle">ప్రతి కుటుంబం అవసరాలకు సరసమైన ప్లాన్లు</p>
       </div>
       <div class="plans-grid">
         <div class="plan-card">
           <div class="plan-header">
-            <h3>Free</h3>
-            <div class="plan-price"><span class="currency">₹</span>0<span class="period">/month</span></div>
+            <h3 data-i18n="plan.free">ఉచిత</h3>
+            <div class="plan-price"><span class="currency">₹</span><span class="price-val">0</span><span class="period" data-i18n="plan.freePeriod">/నెల</span></div>
           </div>
           <ul class="plan-features">
-            <li>✅ Create Profile</li>
-            <li>✅ Browse 20 Profiles/day</li>
-            <li>✅ Send 5 Interests/day</li>
-            <li>✅ Basic Search Filters</li>
-            <li>❌ Contact Details</li>
-            <li>❌ Chat Access</li>
-            <li>❌ Priority Listing</li>
+            <li data-i18n="plan.f1">✅ ప్రొఫైల్ సృష్టించండి</li>
+            <li data-i18n="plan.f2">✅ రోజుకు 20 ప్రొఫైల్స్ చూడండి</li>
+            <li data-i18n="plan.f3">✅ రోజుకు 5 ఆసక్తులు పంపండి</li>
+            <li data-i18n="plan.f4">✅ బేసిక్ శోధన ఫిల్టర్లు</li>
+            <li data-i18n="plan.f5">❌ సంప్రదింపు వివరాలు</li>
+            <li data-i18n="plan.f6">❌ చాట్ యాక్సెస్</li>
+            <li data-i18n="plan.f7">❌ ప్రాధాన్యత లిస్టింగ్</li>
           </ul>
-          <button class="btn-plan free" onclick="openModal('registerModal')">Get Started Free</button>
+          <button class="btn-plan free" onclick="openModal('registerModal')" data-i18n="plan.freeBtn">ఉచితంగా ప్రారంభించండి</button>
         </div>
         <div class="plan-card popular">
-          <div class="popular-badge">🌟 Most Popular</div>
+          <div class="popular-badge" data-i18n="plan.popular">🌟 అత్యంత ప్రజాదరణ పొందింది</div>
           <div class="plan-header">
-            <h3>Premium</h3>
-            <div class="plan-price"><span class="currency">₹</span>999<span class="period">/3 months</span></div>
+            <h3 data-i18n="plan.premium">ప్రీమియం</h3>
+            <div class="plan-price"><span class="currency">₹</span><span class="price-val">999</span><span class="period" data-i18n="plan.premiumPeriod">/3 నెలలు</span></div>
           </div>
           <ul class="plan-features">
-            <li>✅ Everything in Free</li>
-            <li>✅ Unlimited Profile Views</li>
-            <li>✅ Contact Details Unlocked</li>
-            <li>✅ Unlimited Messaging</li>
-            <li>✅ Advanced Search Filters</li>
-            <li>✅ Priority Profile Listing</li>
-            <li>❌ Personal Matchmaker</li>
+            <li data-i18n="plan.p1">✅ ఉచితంలో ఉన్నవన్నీ</li>
+            <li data-i18n="plan.p2">✅ అపరిమిత ప్రొఫైల్ వీక్షణలు</li>
+            <li data-i18n="plan.p3">✅ సంప్రదింపు వివరాలు అన్‌లాక్</li>
+            <li data-i18n="plan.p4">✅ అపరిమిత మెసేజింగ్</li>
+            <li data-i18n="plan.p5">✅ అధునాతన శోధన ఫిల్టర్లు</li>
+            <li data-i18n="plan.p6">✅ ప్రాధాన్యత ప్రొఫైల్ లిస్టింగ్</li>
+            <li data-i18n="plan.p7">❌ వ్యక్తిగత మ్యాచ్‌మేకర్</li>
           </ul>
-          <button class="btn-plan premium" onclick="openModal('paymentModal')">Get Premium</button>
+          <button class="btn-plan premium" onclick="openModal('paymentModal')" data-i18n="plan.premiumBtn">ప్రీమియం పొందండి</button>
         </div>
         <div class="plan-card">
           <div class="plan-header">
-            <h3>Elite</h3>
-            <div class="plan-price"><span class="currency">₹</span>2499<span class="period">/6 months</span></div>
+            <h3 data-i18n="plan.elite">ఎలైట్</h3>
+            <div class="plan-price"><span class="currency">₹</span><span class="price-val">2499</span><span class="period" data-i18n="plan.elitePeriod">/6 నెలలు</span></div>
           </div>
           <ul class="plan-features">
-            <li>✅ Everything in Premium</li>
-            <li>✅ Personal Matchmaker</li>
-            <li>✅ Home Visit Consultation</li>
-            <li>✅ Profile Verification Badge</li>
-            <li>✅ Featured Profile Spot</li>
-            <li>✅ Horoscope Matching</li>
-            <li>✅ 24/7 Priority Support</li>
+            <li data-i18n="plan.e1">✅ ప్రీమియంలో ఉన్నవన్నీ</li>
+            <li data-i18n="plan.e2">✅ వ్యక్తిగత మ్యాచ్‌మేకర్</li>
+            <li data-i18n="plan.e3">✅ గృహ సందర్శన సలహా</li>
+            <li data-i18n="plan.e4">✅ ప్రొఫైల్ ధృవీకరణ బ్యాడ్జ్</li>
+            <li data-i18n="plan.e5">✅ ఫీచర్డ్ ప్రొఫైల్ స్పాట్</li>
+            <li data-i18n="plan.e6">✅ జాతక మిళాపం</li>
+            <li data-i18n="plan.e7">✅ 24/7 ప్రాధాన్యత సహాయం</li>
           </ul>
-          <button class="btn-plan elite" onclick="openModal('paymentModal')">Get Elite</button>
+          <button class="btn-plan elite" onclick="openModal('paymentModal')" data-i18n="plan.eliteBtn">ఎలైట్ పొందండి</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== CONTACT SECTION ===== -->
+  <!-- ===== CONTACT ===== -->
   <section class="contact-section" id="contact">
     <div class="container">
       <div class="section-header">
-        <span class="section-badge">Get In Touch</span>
-        <h2 class="section-title">Contact <span class="gold-text">Us</span></h2>
-        <p class="section-subtitle">We're here to help you find your perfect match</p>
+        <span class="section-badge" data-i18n="cont.badge">సంప్రదించండి</span>
+        <h2 class="section-title"><span data-i18n="cont.title1">మాతో</span> <span class="rose-text" data-i18n="cont.title2">మాట్లాడండి</span></h2>
+        <p class="section-subtitle" data-i18n="cont.subtitle">మీ పరిపూర్ణ జంటని కనుగొనడంలో సహాయపడటానికి మేము ఇక్కడ ఉన్నాం</p>
       </div>
       <div class="contact-grid">
         <div class="contact-info">
           <div class="contact-card">
             <span class="contact-icon">📍</span>
-            <div>
-              <h4>Office Address</h4>
-              <p>123, MG Road, Banjara Hills,<br>Hyderabad – 500034, Telangana</p>
-            </div>
+            <div><h4 data-i18n="cont.addrTitle">కార్యాలయ చిరునామా</h4>
+              <p data-i18n="cont.addrVal">123, MG రోడ్, బంజారా హిల్స్,<br>హైదరాబాద్ – 500034, తెలంగాణ</p></div>
           </div>
           <div class="contact-card">
             <span class="contact-icon">📞</span>
-            <div>
-              <h4>Phone Numbers</h4>
-              <p>+91 98765 43210<br>+91 91234 56789</p>
-            </div>
+            <div><h4 data-i18n="cont.phoneTitle">ఫోన్ నంబర్లు</h4>
+              <p>+91 98765 43210<br>+91 91234 56789</p></div>
           </div>
           <div class="contact-card">
             <span class="contact-icon">📧</span>
-            <div>
-              <h4>Email Address</h4>
-              <p>info@shubhvivah.com<br>support@shubhvivah.com</p>
-            </div>
+            <div><h4 data-i18n="cont.emailTitle">ఇమెయిల్ చిరునామా</h4>
+              <p>info@shubhvivah.com<br>support@shubhvivah.com</p></div>
           </div>
           <div class="contact-card">
             <span class="contact-icon">🕐</span>
-            <div>
-              <h4>Working Hours</h4>
-              <p>Mon – Sat: 9:00 AM – 7:00 PM<br>Sunday: 10:00 AM – 4:00 PM</p>
-            </div>
+            <div><h4 data-i18n="cont.hoursTitle">పని వేళలు</h4>
+              <p data-i18n="cont.hoursVal">సోమ – శని: ఉ.9 – సా.7<br>ఆదివారం: ఉ.10 – మ.4</p></div>
           </div>
           <div class="social-links">
             <a href="#" class="social-btn facebook">📘 Facebook</a>
             <a href="#" class="social-btn instagram">📸 Instagram</a>
-            <a href="#" class="social-btn whatsapp">💬 WhatsApp</a>
+            <a href="https://wa.me/919876543210" class="social-btn whatsapp" target="_blank">💬 WhatsApp</a>
           </div>
         </div>
         <div class="contact-form-wrap">
           <form class="contact-form" id="contactForm" onsubmit="submitContact(event)">
-            <h3>Send Us a Message</h3>
+            <h3 data-i18n="cont.formTitle">మాకు సందేశం పంపండి</h3>
             <div class="form-row">
               <div class="form-group">
-                <label>Full Name *</label>
-                <input type="text" id="cName" placeholder="Your full name" required />
+                <label data-i18n="cont.nameLabel">పూర్తి పేరు *</label>
+                <input type="text" id="cName" data-i18n-ph="cont.namePh" placeholder="మీ పూర్తి పేరు" required />
               </div>
               <div class="form-group">
-                <label>Phone Number *</label>
+                <label data-i18n="cont.phoneLabel">ఫోన్ నంబర్ *</label>
                 <input type="tel" id="cPhone" placeholder="+91 98765 43210" required />
               </div>
             </div>
             <div class="form-group">
-              <label>Email Address *</label>
+              <label data-i18n="cont.emailLabel">ఇమెయిల్ చిరునామా *</label>
               <input type="email" id="cEmail" placeholder="your@email.com" required />
             </div>
             <div class="form-group">
-              <label>Subject</label>
+              <label data-i18n="cont.subjectLabel">విషయం</label>
               <select id="cSubject">
-                <option>General Inquiry</option>
-                <option>Profile Registration</option>
-                <option>Subscription Plans</option>
-                <option>Matchmaking Services</option>
-                <option>Technical Support</option>
+                <option data-i18n="cont.sub1">సాధారణ విచారణ</option>
+                <option data-i18n="cont.sub2">ప్రొఫైల్ నమోదు</option>
+                <option data-i18n="cont.sub3">సబ్‌స్క్రిప్షన్ ప్లాన్లు</option>
+                <option data-i18n="cont.sub4">మ్యాచ్‌మేకింగ్ సేవలు</option>
+                <option data-i18n="cont.sub5">సాంకేతిక సహాయం</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Message *</label>
-              <textarea id="cMessage" rows="5" placeholder="Tell us how we can help you..." required></textarea>
+              <label data-i18n="cont.msgLabel">సందేశం *</label>
+              <textarea id="cMessage" rows="5" data-i18n-ph="cont.msgPh" placeholder="మేము మీకు ఎలా సహాయపడగలమో చెప్పండి..." required></textarea>
             </div>
-            <button type="submit" class="btn-primary full-width">Send Message 📨</button>
+            <button type="submit" class="btn-primary full-width" data-i18n="cont.submitBtn">సందేశం పంపండి 📨</button>
           </form>
         </div>
       </div>
@@ -469,9 +547,9 @@
           <div class="footer-brand">
             <a href="#home" class="nav-logo footer-logo">
               <span class="logo-icon">💍</span>
-              <span class="logo-text">ShubhVivah</span>
+              <span class="logo-text" data-i18n="brand.name">శుభవివాహ</span>
             </a>
-            <p>India's most trusted marriage bureau helping families find perfect matches for over 25 years.</p>
+            <p data-i18n="foot.brand">25 సంవత్సరాలకు పైగా పరిపూర్ణ జంటలను కనుగొనడంలో కుటుంబాలకు సహాయపడే భారతదేశంలో అత్యంత విశ్వసనీయ వివాహ సంస్థ.</p>
             <div class="social-icons">
               <a href="#" aria-label="Facebook">📘</a>
               <a href="#" aria-label="Instagram">📸</a>
@@ -480,36 +558,36 @@
             </div>
           </div>
           <div class="footer-links">
-            <h4>Quick Links</h4>
+            <h4 data-i18n="foot.quick">త్వరిత లింకులు</h4>
             <ul>
-              <li><a href="#home">Home</a></li>
-              <li><a href="#about">About Us</a></li>
-              <li><a href="#profiles">Browse Profiles</a></li>
-              <li><a href="#success">Success Stories</a></li>
-              <li><a href="#plans">Pricing Plans</a></li>
-              <li><a href="#contact">Contact Us</a></li>
+              <li><a href="#home"        data-i18n="nav.home">హోమ్</a></li>
+              <li><a href="#about"       data-i18n="nav.about">మా గురించి</a></li>
+              <li><a href="#profiles"    data-i18n="nav.profiles">ప్రొఫైల్స్</a></li>
+              <li><a href="#success"     data-i18n="nav.success">విజయ గాథలు</a></li>
+              <li><a href="#plans"       data-i18n="foot.pricing">ధరలు</a></li>
+              <li><a href="#contact"     data-i18n="nav.contact">సంప్రదించండి</a></li>
             </ul>
           </div>
           <div class="footer-links">
-            <h4>Communities</h4>
+            <h4 data-i18n="foot.communities">సమాజాలు</h4>
             <ul>
-              <li><a href="#profiles">Hindu Matrimony</a></li>
-              <li><a href="#profiles">Muslim Matrimony</a></li>
-              <li><a href="#profiles">Christian Matrimony</a></li>
-              <li><a href="#profiles">Sikh Matrimony</a></li>
-              <li><a href="#profiles">Jain Matrimony</a></li>
-              <li><a href="#profiles">Inter-caste Matrimony</a></li>
+              <li><a href="#profiles" data-i18n="foot.c1">హిందూ వివాహం</a></li>
+              <li><a href="#profiles" data-i18n="foot.c2">ముస్లిం వివాహం</a></li>
+              <li><a href="#profiles" data-i18n="foot.c3">క్రిస్టియన్ వివాహం</a></li>
+              <li><a href="#profiles" data-i18n="foot.c4">సిక్కు వివాహం</a></li>
+              <li><a href="#profiles" data-i18n="foot.c5">జైన్ వివాహం</a></li>
+              <li><a href="#profiles" data-i18n="foot.c6">అంతర్జాతి వివాహం</a></li>
             </ul>
           </div>
           <div class="footer-links">
-            <h4>Support</h4>
+            <h4 data-i18n="foot.support">మద్దతు</h4>
             <ul>
-              <li><a href="#">Privacy Policy</a></li>
-              <li><a href="#">Terms & Conditions</a></li>
-              <li><a href="#">FAQ</a></li>
-              <li><a href="#">Help Center</a></li>
-              <li><a href="#">Report Profile</a></li>
-              <li><a href="#">Safety Tips</a></li>
+              <li><a href="#" data-i18n="foot.s1">గోప్యతా విధానం</a></li>
+              <li><a href="#" data-i18n="foot.s2">నిబంధనలు & షరతులు</a></li>
+              <li><a href="#" data-i18n="foot.s3">సాధారణ ప్రశ్నలు</a></li>
+              <li><a href="#" data-i18n="foot.s4">సహాయ కేంద్రం</a></li>
+              <li><a href="#" data-i18n="foot.s5">ప్రొఫైల్ రిపోర్ట్</a></li>
+              <li><a href="#" data-i18n="foot.s6">భద్రతా చిట్కాలు</a></li>
             </ul>
           </div>
         </div>
@@ -517,148 +595,175 @@
     </div>
     <div class="footer-bottom">
       <div class="container">
-        <p>© 2024 ShubhVivah Marriage Bureau. All Rights Reserved. Made with ❤️ in India.</p>
+        <p data-i18n="foot.copyright">© 2024 శుభవివాహ మ్యారేజ్ బ్యూరో. అన్ని హక్కులు రక్షించబడ్డాయి. ❤️తో భారతదేశంలో తయారు చేయబడింది.</p>
       </div>
     </div>
   </footer>
 
   <!-- ===== REGISTER MODAL ===== -->
-  <div class="modal-overlay" id="registerModal" onclick="closeModalOutside(event, 'registerModal')">
+  <div class="modal-overlay" id="registerModal" onclick="closeModalOutside(event,'registerModal')">
     <div class="modal">
       <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
       <div class="modal-header">
         <span class="logo-icon">💍</span>
-        <h2>Create Your Profile</h2>
-        <p>Join thousands of families. Free registration!</p>
+        <h2 data-i18n="reg.title">మీ ప్రొఫైల్ సృష్టించండి</h2>
+        <p data-i18n="reg.subtitle">వేలాది కుటుంబాలలో చేరండి. ఉచిత నమోదు!</p>
       </div>
       <form class="modal-form" id="registerForm" onsubmit="submitRegister(event)">
         <div class="form-row">
           <div class="form-group">
-            <label>First Name *</label>
-            <input type="text" id="rFirstName" placeholder="First Name" required />
+            <label data-i18n="reg.firstName">మొదటి పేరు *</label>
+            <input type="text" id="rFirstName" data-i18n-ph="reg.firstNamePh" placeholder="మొదటి పేరు" required />
           </div>
           <div class="form-group">
-            <label>Last Name *</label>
-            <input type="text" id="rLastName" placeholder="Last Name" required />
+            <label data-i18n="reg.lastName">చివరి పేరు *</label>
+            <input type="text" id="rLastName" data-i18n-ph="reg.lastNamePh" placeholder="చివరి పేరు" required />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Profile For *</label>
+            <label data-i18n="reg.profileFor">ప్రొఫైల్ ఎవరికి *</label>
             <select id="rFor" required>
-              <option value="">Select</option>
-              <option>Myself</option>
-              <option>Son</option>
-              <option>Daughter</option>
-              <option>Brother</option>
-              <option>Sister</option>
+              <option value="" data-i18n="reg.select">ఎంచుకోండి</option>
+              <option data-i18n="reg.myself">నాకు</option>
+              <option data-i18n="reg.son">కుమారుడు</option>
+              <option data-i18n="reg.daughter">కుమార్తె</option>
+              <option data-i18n="reg.brother">అన్న/తమ్ముడు</option>
+              <option data-i18n="reg.sister">అక్క/చెల్లి</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Gender *</label>
+            <label data-i18n="reg.gender">లింగం *</label>
             <select id="rGender" required>
-              <option value="">Select</option>
-              <option>Male</option>
-              <option>Female</option>
+              <option value="" data-i18n="reg.select">ఎంచుకోండి</option>
+              <option data-i18n="reg.male">పురుషుడు</option>
+              <option data-i18n="reg.female">స్త్రీ</option>
             </select>
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Date of Birth *</label>
+            <label data-i18n="reg.dob">పుట్టిన తేదీ *</label>
             <input type="date" id="rDob" required />
           </div>
           <div class="form-group">
-            <label>Religion *</label>
+            <label data-i18n="reg.religion">మతం *</label>
             <select id="rReligion" required>
-              <option value="">Select</option>
-              <option>Hindu</option>
-              <option>Muslim</option>
-              <option>Christian</option>
-              <option>Sikh</option>
-              <option>Jain</option>
-              <option>Buddhist</option>
+              <option value="" data-i18n="reg.select">ఎంచుకోండి</option>
+              <option data-i18n="hero.hindu">హిందూ</option>
+              <option data-i18n="hero.muslim">ముస్లిం</option>
+              <option data-i18n="hero.christian">క్రిస్టియన్</option>
+              <option data-i18n="hero.sikh">సిక్కు</option>
+              <option data-i18n="hero.jain">జైన్</option>
+              <option data-i18n="hero.buddhist">బౌద్ధ</option>
             </select>
           </div>
         </div>
+        <!-- Location Details for GPS Radar -->
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="reg.village">గ్రామం / ఊరు / నగరం *</label>
+            <input type="text" id="rVillage" data-i18n-ph="reg.villagePh" placeholder="ఉదా: బంజారా హిల్స్ / అమరావతి" required />
+          </div>
+          <div class="form-group">
+            <label data-i18n="reg.district">జిల్లా (District) *</label>
+            <input type="text" id="rDistrict" data-i18n-ph="reg.districtPh" placeholder="ఉదా: హైదరాబాద్ / కృష్ణా" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="reg.pincode">పిన్ కోడ్ (Pincode) *</label>
+            <input type="text" id="rPincode" placeholder="500034" pattern="[0-9]{6}" maxlength="6" required />
+          </div>
+          <div class="form-group">
+            <label data-i18n="reg.gpsDetect">GPS పిన్ స్థానం</label>
+            <button type="button" class="btn-view" onclick="detectRegistrationGPS()">📍 GPS పిన్ చేయండి</button>
+          </div>
+        </div>
         <div class="form-group">
-          <label>Phone Number *</label>
+          <label data-i18n="reg.phone">ఫోన్ నంబర్ *</label>
           <input type="tel" id="rPhone" placeholder="+91 98765 43210" required />
         </div>
         <div class="form-group">
-          <label>Email Address *</label>
+          <label data-i18n="reg.email">ఇమెయిల్ చిరునామా *</label>
           <input type="email" id="rEmail" placeholder="your@email.com" required />
         </div>
         <div class="form-group">
-          <label>Create Password *</label>
-          <input type="password" id="rPassword" placeholder="Min 8 characters" minlength="8" required />
+          <label data-i18n="reg.password">పాస్‌వర్డ్ సృష్టించండి *</label>
+          <input type="password" id="rPassword" data-i18n-ph="reg.passwordPh" placeholder="కనీసం 8 అక్షరాలు" minlength="8" required />
         </div>
         <div class="form-group checkbox-group">
           <input type="checkbox" id="rAgree" required />
-          <label for="rAgree">I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></label>
+          <label for="rAgree">
+            <span data-i18n="reg.agreeText">నేను</span>
+            <a href="#" data-i18n="reg.terms">నిబంధనలు & షరతులు</a>
+            <span data-i18n="reg.and">మరియు</span>
+            <a href="#" data-i18n="reg.privacy">గోప్యతా విధానానికి</a>
+            <span data-i18n="reg.agree2">అంగీకరిస్తున్నాను</span>
+          </label>
         </div>
-        <button type="submit" class="btn-primary full-width">Create Free Profile 💍</button>
-        <p class="modal-switch">Already have an account? <a href="#" onclick="switchModal('registerModal','loginModal')">Login here</a></p>
+        <button type="submit" class="btn-primary full-width" data-i18n="reg.btn">ఉచిత ప్రొఫైల్ సృష్టించండి 💍</button>
+        <p class="modal-switch"><span data-i18n="reg.switchText">ఇప్పటికే ఖాతా ఉందా?</span> <a href="#" onclick="switchModal('registerModal','loginModal')" data-i18n="reg.switchLink">ఇక్కడ లాగిన్ చేయండి</a></p>
       </form>
     </div>
   </div>
 
   <!-- ===== LOGIN MODAL ===== -->
-  <div class="modal-overlay" id="loginModal" onclick="closeModalOutside(event, 'loginModal')">
+  <div class="modal-overlay" id="loginModal" onclick="closeModalOutside(event,'loginModal')">
     <div class="modal">
       <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
       <div class="modal-header">
         <span class="logo-icon">💍</span>
-        <h2>Welcome Back!</h2>
-        <p>Login to continue your journey</p>
+        <h2 data-i18n="log.title">స్వాగతం!</h2>
+        <p data-i18n="log.subtitle">మీ ప్రయాణాన్ని కొనసాగించడానికి లాగిన్ చేయండి</p>
       </div>
       <form class="modal-form" id="loginForm" onsubmit="submitLogin(event)">
         <div class="form-group">
-          <label>Email / Phone *</label>
-          <input type="text" id="lEmail" placeholder="Email or phone number" required />
+          <label data-i18n="log.email">ఇమెయిల్ / ఫోన్ *</label>
+          <input type="text" id="lEmail" data-i18n-ph="log.emailPh" placeholder="ఇమెయిల్ లేదా ఫోన్ నంబర్" required />
         </div>
         <div class="form-group">
-          <label>Password *</label>
-          <input type="password" id="lPassword" placeholder="Enter your password" required />
+          <label data-i18n="log.password">పాస్‌వర్డ్ *</label>
+          <input type="password" id="lPassword" data-i18n-ph="log.passwordPh" placeholder="మీ పాస్‌వర్డ్ నమోదు చేయండి" required />
         </div>
         <div class="form-row-space">
           <label class="remember-label">
-            <input type="checkbox" /> Remember me
+            <input type="checkbox" /> <span data-i18n="log.remember">నన్ను గుర్తుంచుకో</span>
           </label>
-          <a href="#" class="forgot-link">Forgot Password?</a>
+          <a href="#" class="forgot-link" data-i18n="log.forgot">పాస్‌వర్డ్ మర్చిపోయారా?</a>
         </div>
-        <button type="submit" class="btn-primary full-width">Login 🔑</button>
-        <p class="modal-switch">New here? <a href="#" onclick="switchModal('loginModal','registerModal')">Create free profile</a></p>
+        <button type="submit" class="btn-primary full-width" data-i18n="log.btn">లాగిన్ 🔑</button>
+        <p class="modal-switch"><span data-i18n="log.switchText">కొత్తవారా?</span> <a href="#" onclick="switchModal('loginModal','registerModal')" data-i18n="log.switchLink">ఉచిత ప్రొఫైల్ సృష్టించండి</a></p>
       </form>
     </div>
   </div>
 
   <!-- ===== PAYMENT MODAL ===== -->
-  <div class="modal-overlay" id="paymentModal" onclick="closeModalOutside(event, 'paymentModal')">
+  <div class="modal-overlay" id="paymentModal" onclick="closeModalOutside(event,'paymentModal')">
     <div class="modal">
       <button class="modal-close" onclick="closeModal('paymentModal')">✕</button>
       <div class="modal-header">
         <span class="logo-icon">💳</span>
-        <h2>Upgrade Your Plan</h2>
-        <p>Unlock unlimited features and find your match faster!</p>
+        <h2 data-i18n="pay.title">ప్లాన్ అప్‌గ్రేడ్ చేయండి</h2>
+        <p data-i18n="pay.subtitle">అపరిమిత సేవలు పొందండి మరియు మీ జంటని వేగంగా కనుగొనండి!</p>
       </div>
       <div class="payment-info">
-        <p>💬 Please contact us to upgrade your plan:</p>
-        <a href="tel:+919876543210" class="btn-primary full-width">📞 Call: +91 98765 43210</a>
-        <a href="https://wa.me/919876543210" class="btn-whatsapp full-width" target="_blank">💬 WhatsApp Us</a>
+        <p data-i18n="pay.callText">💬 ప్లాన్ అప్‌గ్రేడ్ కోసం మమ్మల్ని సంప్రదించండి:</p>
+        <a href="tel:+919876543210" class="btn-primary full-width" data-i18n="pay.callBtn">📞 కాల్ చేయండి: +91 98765 43210</a>
+        <a href="https://wa.me/919876543210" class="btn-whatsapp full-width" target="_blank" data-i18n="pay.waBtn">💬 WhatsApp చేయండి</a>
       </div>
     </div>
   </div>
 
   <!-- ===== PROFILE DETAIL MODAL ===== -->
-  <div class="modal-overlay" id="profileModal" onclick="closeModalOutside(event, 'profileModal')">
+  <div class="modal-overlay" id="profileModal" onclick="closeModalOutside(event,'profileModal')">
     <div class="modal modal-wide">
       <button class="modal-close" onclick="closeModal('profileModal')">✕</button>
       <div id="profileModalContent"></div>
     </div>
   </div>
 
-  <!-- ===== TOAST NOTIFICATION ===== -->
+  <!-- ===== TOAST ===== -->
   <div class="toast" id="toast"></div>
 
   <!-- ===== SCROLL TO TOP ===== -->
