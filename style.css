@@ -1,12 +1,12 @@
 /* ==========================================================================
    ShubhVivah (శుభవివాహ) — Bandhavi Inspired Premium Design System
-   Exact Color Palette: Dusty Rose, Soft Blush, Mauve, Deep Warm Burgundy
+   Exact Color Palette: Dusty Rose (#A66567), Soft Blush (#FDF8F7), Mauve, Deep Warm Burgundy (#361B1C)
    Telugu Font Perfection: Noto Sans Telugu + Playfair Display
    ========================================================================== */
 
 /* ===== BANDHAVI COLOR PALETTE & VARIABLES ===== */
 :root {
-  /* Core Brand Colors from Bandhavi Image */
+  /* Core Brand Colors from Bandhavi Screenshot */
   --primary:        #A66567;
   --primary-dark:   #7F4648;
   --primary-light:  #C28789;
@@ -19,7 +19,7 @@
   /* Text & Dark Tones */
   --dark:           #361B1C;
   --dark-header:    #4A2627;
-  --text-dark:      #381C1D;
+  --text-dark:      #361B1C;
   --text-medium:    #694546;
   --text-light:     #987172;
   
@@ -33,7 +33,7 @@
   
   /* Gradients */
   --gradient-rose:  linear-gradient(135deg, #A66567 0%, #B8787A 50%, #CA8E90 100%);
-  --gradient-header:linear-gradient(180deg, #361B1C 0%, #4D2627 50%, #361B1C 100%);
+  --gradient-hero:  linear-gradient(180deg, #361B1C 0%, #4D2627 50%, #361B1C 100%);
   --gradient-card:  linear-gradient(145deg, #FFFFFF 0%, #FDF8F7 100%);
   --gradient-dark:  linear-gradient(135deg, #361B1C 0%, #220F10 100%);
 
@@ -58,15 +58,26 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Telugu text formatting: Noto Sans Telugu ensures Telugu script renders perfectly */
+/* Telugu text formatting: Noto Sans Telugu with word-break: normal prevents vertical character stacking */
+body, input, select, textarea, button {
+  font-family: 'Noto Sans Telugu', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  word-break: normal;
+  overflow-wrap: break-word;
+  writing-mode: horizontal-tb !important;
+}
+
 body {
-  font-family: 'Noto Sans Telugu', 'Plus Jakarta Sans', sans-serif;
   background-color: var(--blush-bg);
   color: var(--text-dark);
-  line-height: 1.65;
   overflow-x: hidden;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, .section-title, .hero-title, .logo-text {
+  font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
+  line-height: 1.35;
+  letter-spacing: 0.2px;
+  writing-mode: horizontal-tb !important;
 }
 
 img {
@@ -92,13 +103,8 @@ button {
   font-family: inherit;
 }
 
-input, select, textarea {
-  font-family: inherit;
-  outline: none;
-}
-
 .container {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -125,6 +131,7 @@ input, select, textarea {
   -webkit-text-fill-color: transparent;
   background-clip: text;
   display: inline-block;
+  white-space: normal;
 }
 
 /* ===== SECTION HEADERS ===== */
@@ -145,23 +152,22 @@ input, select, textarea {
   letter-spacing: 0.5px;
   margin-bottom: 14px;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .section-title {
-  font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
   font-size: clamp(2rem, 4.5vw, 2.8rem);
   color: var(--dark);
   margin-bottom: 14px;
-  line-height: 1.3;
   font-weight: 700;
 }
 
 .section-subtitle {
   color: var(--text-medium);
   font-size: 1.05rem;
-  max-width: 620px;
+  max-width: 640px;
   margin: 0 auto;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 /* ===== BUTTON SYSTEM ===== */
@@ -179,7 +185,9 @@ input, select, textarea {
   transition: var(--transition);
   box-shadow: 0 6px 25px rgba(166, 101, 103, 0.35);
   text-align: center;
-  white-space: normal;
+  line-height: 1.4;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .btn-primary:hover {
   transform: translateY(-2px);
@@ -206,11 +214,11 @@ input, select, textarea {
   backdrop-filter: blur(20px);
   padding: 12px 0;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
-  border-bottom: 1px solid rgba(217, 158, 159, 0.2);
+  border-bottom: 1px solid rgba(217, 158, 159, 0.25);
 }
 
 .nav-container {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
@@ -219,17 +227,21 @@ input, select, textarea {
   gap: 16px;
 }
 
+/* Fix for vertical letter stacking in logo: flex-shrink: 0 and white-space: nowrap !important */
 .nav-logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
+  white-space: nowrap !important;
+  min-width: max-content;
 }
 .logo-icon {
   font-size: 1.8rem;
   filter: drop-shadow(0 0 10px rgba(245, 214, 215, 0.8));
+  flex-shrink: 0;
 }
 .logo-text {
-  font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
   font-size: 1.55rem;
   font-weight: 700;
   background: linear-gradient(135deg, #F5D6D7 0%, #E8B4B0 50%, #FFFFFF 100%);
@@ -237,25 +249,30 @@ input, select, textarea {
   -webkit-text-fill-color: transparent;
   background-clip: text;
   letter-spacing: 0.5px;
+  white-space: nowrap !important;
+  display: inline-block;
+  line-height: 1.2;
+  flex-shrink: 0;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  flex-shrink: 1;
 }
 .nav-link {
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 8px 14px;
+  padding: 8px 12px;
   border-radius: 8px;
   transition: var(--transition);
   white-space: nowrap;
 }
 .nav-link:hover, .nav-link.active {
   color: var(--rose-glow);
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .nav-actions {
@@ -268,13 +285,14 @@ input, select, textarea {
 /* Language Switcher */
 .lang-switcher {
   position: relative;
+  flex-shrink: 0;
 }
 .lang-btn {
   display: flex;
   align-items: center;
   gap: 6px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
   color: var(--white);
   padding: 7px 14px;
   border-radius: var(--radius-pill);
@@ -282,9 +300,10 @@ input, select, textarea {
   font-weight: 600;
   backdrop-filter: blur(10px);
   transition: var(--transition);
+  white-space: nowrap;
 }
 .lang-btn:hover {
-  background: rgba(217, 158, 159, 0.25);
+  background: rgba(217, 158, 159, 0.28);
   border-color: var(--rose-accent);
 }
 .lang-arrow {
@@ -327,6 +346,7 @@ input, select, textarea {
   color: var(--dark);
   cursor: pointer;
   transition: var(--transition);
+  white-space: nowrap;
 }
 .lang-option:hover {
   background: var(--blush-card);
@@ -341,18 +361,19 @@ input, select, textarea {
 .btn-login {
   background: transparent;
   color: var(--white);
-  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
   padding: 8px 18px;
   border-radius: var(--radius-pill);
   font-size: 0.88rem;
   font-weight: 600;
   transition: var(--transition);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .btn-login:hover {
   border-color: var(--rose-glow);
   color: var(--rose-glow);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .btn-register {
@@ -365,6 +386,7 @@ input, select, textarea {
   transition: var(--transition);
   box-shadow: 0 4px 15px rgba(166, 101, 103, 0.4);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .btn-register:hover {
   transform: translateY(-2px);
@@ -395,7 +417,7 @@ input, select, textarea {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 100px 0 60px;
+  padding: 110px 0 60px;
 }
 
 .hero-slides {
@@ -423,24 +445,25 @@ input, select, textarea {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(135deg, rgba(54, 27, 28, 0.85) 0%, rgba(77, 38, 39, 0.7) 50%, rgba(54, 27, 28, 0.82) 100%);
+  background: linear-gradient(135deg, rgba(54, 27, 28, 0.84) 0%, rgba(77, 38, 39, 0.72) 50%, rgba(54, 27, 28, 0.84) 100%);
 }
 
-/* Shimmer Light Ribbon Effect inspired by Bandhavi screenshot */
+/* Shimmer Light Ribbon Wave effect from Bandhavi screenshot */
 .hero-sparkle {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
   background: 
-    radial-gradient(ellipse 90% 50% at 50% 25%, rgba(245, 214, 215, 0.22) 0%, transparent 75%),
-    radial-gradient(circle at 20% 40%, rgba(217, 158, 159, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 80% 60%, rgba(217, 158, 159, 0.15) 0%, transparent 50%);
-  animation: sparkleRibbon 7s ease-in-out infinite alternate;
+    radial-gradient(ellipse 90% 45% at 50% 22%, rgba(245, 214, 215, 0.28) 0%, transparent 75%),
+    radial-gradient(circle at 20% 40%, rgba(217, 158, 159, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 80% 60%, rgba(217, 158, 159, 0.18) 0%, transparent 50%);
+  filter: drop-shadow(0 0 15px rgba(245, 214, 215, 0.5));
+  animation: ribbonFlow 6s ease-in-out infinite alternate;
 }
-@keyframes sparkleRibbon {
-  0%   { opacity: 0.7; transform: translateY(0); }
-  100% { opacity: 1;   transform: translateY(15px); }
+@keyframes ribbonFlow {
+  0%   { opacity: 0.75; transform: translateY(0) scaleY(1); }
+  100% { opacity: 1;    transform: translateY(12px) scaleY(1.06); }
 }
 
 .hero-content {
@@ -454,8 +477,8 @@ input, select, textarea {
 
 .hero-badge {
   display: inline-block;
-  background: rgba(245, 214, 215, 0.16);
-  border: 1px solid rgba(245, 214, 215, 0.4);
+  background: rgba(245, 214, 215, 0.18);
+  border: 1px solid rgba(245, 214, 215, 0.45);
   color: #F8D8D9;
   padding: 8px 24px;
   border-radius: var(--radius-pill);
@@ -466,33 +489,32 @@ input, select, textarea {
 }
 
 .hero-title {
-  font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
   font-size: clamp(2.4rem, 6vw, 4.4rem);
   color: var(--white);
-  line-height: 1.2;
+  line-height: 1.25;
   margin-bottom: 20px;
   font-weight: 700;
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
 
 .hero-subtitle {
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.9);
   font-size: clamp(0.98rem, 2vw, 1.15rem);
   margin-bottom: 36px;
-  max-width: 650px;
+  max-width: 660px;
   margin-left: auto;
   margin-right: auto;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
-/* Hero Search Panel */
+/* Hero Search Box */
 .hero-search {
   display: flex;
   align-items: flex-end;
   gap: 12px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(25px);
-  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
   border-radius: var(--radius-lg);
   padding: 20px 24px;
   margin-bottom: 48px;
@@ -510,15 +532,15 @@ input, select, textarea {
   text-align: left;
 }
 .search-group label {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.82);
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.8px;
 }
 .search-group select {
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   color: var(--white);
   padding: 11px 14px;
   border-radius: var(--radius-sm);
@@ -529,7 +551,7 @@ input, select, textarea {
 }
 .search-group select:focus {
   border-color: var(--rose-glow);
-  background: rgba(245, 214, 215, 0.2);
+  background: rgba(245, 214, 215, 0.22);
 }
 .search-group select option {
   background: var(--dark);
@@ -577,8 +599,8 @@ input, select, textarea {
   font-weight: 700;
 }
 .stat-item p {
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.85rem;
   margin-top: 4px;
   font-weight: 500;
 }
@@ -665,11 +687,10 @@ input, select, textarea {
 }
 
 .about-content h3 {
-  font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
   font-size: 2rem;
   color: var(--dark);
   margin-bottom: 20px;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 .about-content p {
   color: var(--text-medium);
@@ -695,7 +716,7 @@ input, select, textarea {
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 /* ===== FEATURES SECTION ===== */
@@ -709,7 +730,7 @@ input, select, textarea {
   color: var(--white);
 }
 .features .section-subtitle {
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .features-grid {
@@ -727,6 +748,9 @@ input, select, textarea {
   transition: var(--transition);
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .feature-card::before {
   content: '';
@@ -763,7 +787,7 @@ input, select, textarea {
   line-height: 1.4;
 }
 .feature-card p {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.62);
   font-size: 0.9rem;
   line-height: 1.65;
 }
@@ -790,6 +814,7 @@ input, select, textarea {
   font-size: 0.92rem;
   font-weight: 600;
   transition: var(--transition);
+  white-space: nowrap;
 }
 .filter-btn:hover, .filter-btn.active {
   background: var(--gradient-rose);
@@ -848,6 +873,7 @@ input, select, textarea {
   padding: 4px 12px;
   border-radius: var(--radius-pill);
   backdrop-filter: blur(10px);
+  white-space: nowrap;
 }
 .profile-verified {
   position: absolute;
@@ -859,6 +885,7 @@ input, select, textarea {
   font-weight: 700;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
+  white-space: nowrap;
 }
 
 .profile-info {
@@ -883,7 +910,7 @@ input, select, textarea {
 .profile-details span {
   color: var(--text-light);
   font-size: 0.85rem;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .profile-tags {
@@ -900,6 +927,7 @@ input, select, textarea {
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .profile-actions {
@@ -917,6 +945,7 @@ input, select, textarea {
   border-radius: var(--radius-sm);
   transition: var(--transition);
   text-align: center;
+  white-space: nowrap;
 }
 .btn-interest:hover {
   box-shadow: 0 4px 15px rgba(166, 101, 103, 0.5);
@@ -930,6 +959,7 @@ input, select, textarea {
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   transition: var(--transition);
+  white-space: nowrap;
 }
 .btn-view:hover {
   border-color: var(--primary);
@@ -948,6 +978,7 @@ input, select, textarea {
   font-size: 0.98rem;
   font-weight: 700;
   transition: var(--transition);
+  white-space: nowrap;
 }
 .btn-load-more:hover {
   background: var(--gradient-rose);
@@ -965,7 +996,7 @@ input, select, textarea {
   overflow: hidden;
 }
 .radar-section .section-title { color: var(--white); }
-.radar-section .section-subtitle { color: rgba(255, 255, 255, 0.7); }
+.radar-section .section-subtitle { color: rgba(255, 255, 255, 0.72); }
 
 .radar-controls {
   display: flex;
@@ -1010,6 +1041,7 @@ input, select, textarea {
   font-weight: 600;
   transition: var(--transition);
   cursor: pointer;
+  white-space: nowrap;
 }
 .radar-toggle-btn:hover, .radar-dist-btn:hover {
   background: rgba(245, 214, 215, 0.2);
@@ -1023,7 +1055,7 @@ input, select, textarea {
 }
 
 .location-box { align-items: flex-start; }
-.gps-locate-btn { font-size: 0.88rem; padding: 10px 20px; }
+.gps-locate-btn { font-size: 0.88rem; padding: 10px 20px; white-space: nowrap; }
 .user-loc-text { font-size: 0.85rem; color: #F8D8D9; margin-top: 4px; font-weight: 500; }
 
 .radar-grid-wrapper {
@@ -1199,7 +1231,7 @@ input, select, textarea {
   padding-bottom: 14px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
-.panel-header h3 { font-family: 'Playfair Display', 'Noto Sans Telugu', serif; font-size: 1.25rem; color: var(--white); }
+.panel-header h3 { font-size: 1.25rem; color: var(--white); }
 .live-pill {
   font-size: 0.72rem; font-weight: 700; color: #27AE60;
   background: rgba(39, 174, 96, 0.15); padding: 4px 10px; border-radius: var(--radius-pill);
@@ -1294,7 +1326,6 @@ input, select, textarea {
   filter: drop-shadow(0 4px 10px rgba(166, 101, 103, 0.3));
 }
 .step-card h3 {
-  font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
   font-size: 1.2rem;
   color: var(--dark);
   margin-bottom: 10px;
@@ -1377,7 +1408,6 @@ input, select, textarea {
 }
 .story-content h4 {
   color: var(--white);
-  font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
   font-size: 1.15rem;
   margin-bottom: 4px;
 }
@@ -1453,7 +1483,6 @@ input, select, textarea {
   margin-bottom: 24px;
 }
 .plan-header h3 {
-  font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
   font-size: 1.5rem;
   color: var(--dark);
   margin-bottom: 12px;
@@ -1481,7 +1510,7 @@ input, select, textarea {
 .plan-features li {
   font-size: 0.92rem;
   color: var(--text-dark);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 .plan-card.popular .plan-features li {
   color: rgba(255, 255, 255, 0.88);
@@ -1576,7 +1605,6 @@ input, select, textarea {
   box-shadow: var(--shadow-md);
 }
 .contact-form h3 {
-  font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
   font-size: 1.6rem;
   color: var(--dark);
   margin-bottom: 24px;
@@ -1668,7 +1696,6 @@ input, select, textarea {
   margin-bottom: 20px;
   position: relative;
   padding-bottom: 10px;
-  font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
 }
 .footer-links h4::after {
   content: '';
@@ -1776,7 +1803,6 @@ input, select, textarea {
   margin-bottom: 10px;
 }
 .modal-header h2 {
-  font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
   font-size: 1.8rem;
   color: var(--dark);
   margin-bottom: 6px;
@@ -1874,7 +1900,6 @@ input, select, textarea {
   object-fit: cover;
 }
 .profile-detail-info h2 {
-  font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
   font-size: 1.8rem;
   color: var(--dark);
   margin-bottom: 6px;
@@ -1991,31 +2016,8 @@ input, select, textarea {
 /* ==========================================================================
    RESPONSIVE LAYOUT (TABLET & MOBILE)
    ========================================================================== */
-@media (max-width: 1024px) {
-  .features-grid { grid-template-columns: repeat(2, 1fr); }
-  .profiles-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 36px; }
-  .stories-grid { grid-template-columns: 1fr 1fr; }
-  .story-card.featured { transform: none; }
-  .plans-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .about-grid { gap: 40px; }
-  .steps-grid { grid-template-columns: repeat(2, 1fr); }
-  .radar-grid-wrapper { grid-template-columns: 1fr; gap: 30px; }
-  .radar-screen { max-width: 360px; }
-  .plan-card { padding: 28px 20px; }
-}
-
-@media (max-width: 768px) {
-  html { font-size: 15px; }
-  .container { padding: 0 16px; }
-  section { padding: 70px 0 !important; }
-  .section-header { margin-bottom: 36px; }
-  .section-title { font-size: 1.85rem; }
-  .section-subtitle { font-size: 0.95rem; }
-
-  /* Mobile Navbar */
-  .navbar { padding: 14px 0; }
-  .nav-container { padding: 0 16px; }
+/* Mobile Drawer triggers at 1150px so Telugu menu never compresses logo or actions */
+@media (max-width: 1150px) {
   .nav-links {
     display: none;
     position: fixed;
@@ -2043,6 +2045,29 @@ input, select, textarea {
   .btn-login { display: none; }
   .btn-register { font-size: 0.82rem; padding: 8px 14px; }
   .lang-btn { font-size: 0.8rem; padding: 6px 12px; }
+}
+
+@media (max-width: 1024px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .profiles-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+  .stories-grid { grid-template-columns: 1fr 1fr; }
+  .story-card.featured { transform: none; }
+  .plans-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .about-grid { gap: 40px; }
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .radar-grid-wrapper { grid-template-columns: 1fr; gap: 30px; }
+  .radar-screen { max-width: 360px; }
+  .plan-card { padding: 28px 20px; }
+}
+
+@media (max-width: 768px) {
+  html { font-size: 15px; }
+  .container { padding: 0 16px; }
+  section { padding: 70px 0 !important; }
+  .section-header { margin-bottom: 36px; }
+  .section-title { font-size: 1.85rem; }
+  .section-subtitle { font-size: 0.95rem; }
 
   /* Mobile Hero */
   .hero { min-height: 100svh; height: auto; padding-top: 110px; }
